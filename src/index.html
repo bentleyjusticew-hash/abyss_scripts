@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self'; script-src 'self'; connect-src 'self' http://localhost: http://127.0.0.1: https:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABYSS PLAYER INSPECTOR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="embers" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">A</div><div><strong>ABYSS</strong><span>PLAYER INSPECTOR</span></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◈</span>Overview</button>
+        <button class="nav-item" data-page="players"><span class="nav-icon">♙</span>Players</button>
+        <button class="nav-item" data-page="fruit"><span class="nav-icon">✦</span>Fruit Radar <i class="nav-dot"></i></button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">◉</span>Alert history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card"><span class="status-led"></span><div><b id="connection-label">DEMO MODE</b><small>Waiting for a data source</small></div></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="sidebar-footer">ABYSS SYSTEMS <span>v1.0.0</span></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">ABYSS SYSTEMS <span>/</span> <span id="crumb">OVERVIEW</span></div><h1 id="page-title">Command overview</h1></div>
+        <div class="top-actions"><div class="live-pill"><span></span> LOCAL SESSION</div><div class="avatar">A</div></div>
+      </header>
+      <section class="page active" id="page-overview">
+        <div class="hero-panel"><div class="hero-copy"><div class="overline"><span class="tiny-red"></span> INSPECTION CONSOLE</div><h2>See the signal.<br><em>Know your session.</em></h2><p>A clean command center for player telemetry and world-event notifications in experiences you manage.</p><div class="hero-actions"><button class="primary-btn" data-go="players">Open player inspector <span>↗</span></button><button class="ghost-btn" data-go="fruit">Fruit radar <span>→</span></button></div></div><div class="orbital"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">A<span>SYS</span></div><div class="orbit-tag tag-top">PLAYER TELEMETRY</div><div class="orbit-tag tag-bottom">EVENT MONITOR</div></div><div class="hero-index">01 <span>/ 04</span></div></div>
+        <div class="section-heading"><div><span class="overline">SESSION SNAPSHOT</span><h3>Live overview</h3></div><span class="demo-tag">SAMPLE DATA</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Players online</span><span class="stat-icon">♙</span></div><strong id="stat-players">3</strong><small><i class="green-text">●</i> Sample session</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Tracked events</span><span class="stat-icon">⌁</span></div><strong id="stat-events">08</strong><small>Local demo activity</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Fruit alerts</span><span class="stat-icon">✦</span></div><strong id="stat-alerts">02</strong><small>Demo notifications</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Data source</span><span class="stat-icon">⌘</span></div><strong class="source-value">LOCAL</strong><small>Not connected to a game</small></article>
+        </div>
+        <div class="lower-grid"><article class="panel"><div class="panel-heading"><div><span class="overline">RECENT ACTIVITY</span><h3>Event stream</h3></div><button class="text-btn" data-go="alerts">View all →</button></div><div id="activity-list" class="activity-list"></div></article><article class="panel integration-panel"><span class="overline">INTEGRATION</span><h3>Bring your own telemetry</h3><p>Connect an endpoint from a Roblox experience you own or are authorized to test. The app never reads game memory or asks for account cookies.</p><div class="integration-status"><span class="status-led"></span><span>Awaiting configuration</span></div><button class="outline-btn" data-go="settings">Configure data source <span>→</span></button></article></div>
+      </section>
+      <section class="page" id="page-players">
+        <div class="page-intro"><div><span class="overline">SESSION DIRECTORY</span><p>Player information supplied by your authorized telemetry source.</p></div><div class="toolbar"><input id="player-search" class="search-input" placeholder="Search players..." aria-label="Search players"><select id="player-filter" class="select-input"><option value="all">All players</option><option value="active">Active</option><option value="idle">Idle</option></select></div></div>
+        <div class="table-panel"><div class="table-title"><b>PLAYER DIRECTORY</b><span id="player-count">03 RECORDS · DEMO</span></div><div class="player-table-wrap"><table><thead><tr><th>PLAYER</th><th>STATUS</th><th>LEVEL</th><th>HEALTH</th><th>SESSION</th><th></th></tr></thead><tbody id="players-body"></tbody></table></div><div id="player-empty" class="empty-state hidden">No matching players found.</div></div>
+        <div class="notice"><span>ⓘ</span><p>Displayed stats are sample values until an authorized experience endpoint is configured. This app cannot reveal private or hidden player data from third-party games.</p></div>
+      </section>
+      <section class="page" id="page-fruit">
+        <div class="page-intro"><div><span class="overline">WORLD EVENT MONITOR</span><p>Track fruit events reported by your connected experience.</p></div><button class="primary-btn" id="demo-fruit">Trigger demo alert <span>✦</span></button></div>
+        <div class="fruit-banner"><div><span class="overline">FRUIT RADAR</span><h2>Never miss an <em>event.</em></h2><p>Favorites, rarity filters and desktop notifications — powered by your own event feed.</p></div><div class="radar-rings"><div>✦</div></div></div>
+        <div class="section-heading compact"><div><span class="overline">CATALOGUE</span><h3>Fruit watchlist</h3></div><span class="demo-tag">ILLUSTRATIVE CATALOGUE</span></div>
+        <div class="fruit-grid" id="fruit-grid"></div>
+        <div class="notice"><span>ⓘ</span><p>Fruit locations and spawn times are not discovered from live game memory. Real alerts require your own experience to send event messages to the configured endpoint.</p></div>
+      </section>
+      <section class="page" id="page-alerts">
+        <div class="page-intro"><div><span class="overline">NOTIFICATION CENTER</span><p>Your recent fruit and session notifications.</p></div><button class="ghost-btn" id="clear-alerts">Clear history</button></div>
+        <div class="panel"><div class="panel-heading"><div><span class="overline">EVENT LOG</span><h3>Alert history</h3></div><span class="demo-tag">LOCAL</span></div><div id="history-list" class="history-list"></div></div>
+      </section>
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><span class="overline">CONTROL CENTER</span><p>Manage the desktop experience and your authorized telemetry connection.</p></div></div>
+        <div class="settings-layout">
+          <article class="panel settings-panel"><span class="overline">DATA CONNECTION</span><h3>Authorized telemetry endpoint</h3><p class="muted">Use an HTTPS endpoint or localhost endpoint implemented by an experience you own or have permission to test. Expected response: JSON with a <code>players</code> array and optional <code>events</code> array.</p><label for="endpoint">Endpoint URL</label><input id="endpoint" class="wide-input" placeholder="https://your-project.example/api/abyss"><div class="button-row"><button class="primary-btn" id="connect-endpoint">Test connection</button><button class="ghost-btn" id="disconnect-endpoint">Use demo data</button></div><div id="endpoint-message" class="inline-message">No endpoint configured. Demo data is active.</div></article>
+          <article class="panel settings-panel"><span class="overline">DESKTOP PREFERENCES</span><h3>Notifications</h3><div class="setting-row"><div><b>Desktop notifications</b><small>Show system alerts when an event arrives.</small></div><label class="switch"><input type="checkbox" id="desktop-notifs" checked><span></span></label></div><div class="setting-row"><div><b>Sound alerts</b><small>Play a short tone for new fruit events.</small></div><label class="switch"><input type="checkbox" id="sound-alerts" checked><span></span></label></div><div class="setting-row"><div><b>Reduced motion</b><small>Reduce ambient interface animations.</small></div><label class="switch"><input type="checkbox" id="reduced-motion"><span></span></label></div><div class="setting-row"><div><b>Favorite-only alerts</b><small>Notify only for fruits in your watchlist.</small></div><label class="switch"><input type="checkbox" id="favorite-only"><span></span></label></div></article>
+        </div>
+        <div class="notice"><span>♢</span><p><b>Privacy by design.</b> No Roblox password, browser cookie, session token, injector, or game-memory access is used by this application.</p></div>
+      </section>
+      <footer class="main-footer"><span>ABYSS PLAYER INSPECTOR</span><span>BUILT FOR AUTHORIZED TELEMETRY <i>•</i> 2026</span></footer>
+    </main>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
