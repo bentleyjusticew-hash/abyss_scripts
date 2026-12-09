@@ -1,0 +1,44 @@
+{
+  "name": "abyss-player-inspector",
+  "version": "1.0.0",
+  "description": "Abyss Player Inspector desktop dashboard",
+  "main": "src/main.js",
+  "author": "Abyss",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.abyss.playerinspector",
+    "productName": "ABYSS PLAYER INSPECTOR",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ABYSS-PLAYER-INSPECTOR-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
